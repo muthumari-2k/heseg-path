@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { @apply bg-cream font-body text-navy antialiased; }
+:focus-visible { outline: 3px solid #2E6DB4; outline-offset: 3px; border-radius: 6px; }
+
+.rays {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(246,185,59,.38) 0deg 7deg, transparent 7deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 15%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 15%, transparent 68%);
+}
+.grid-paper {
+  background-color: #FFF8E6;
+  background-image: linear-gradient(rgba(18,34,79,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(18,34,79,.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
